@@ -1,0 +1,211 @@
+# iterative Statement  - for, while loops
+# for loop - sring, list, tuple, set, ditcionary, frozenset, bytes, bytearray range- pe laga sakte ho
+# because all above has iterables 
+
+# for i in "abcDEF": # i=a, i=b, i=c, i=D, i=E, i=F
+#     print(i) 
+
+# by default for loop thirwas the next iterative value in new line so o/p as see below:
+# jitne chars honge utne iterations or printing 
+# a
+# b
+# c
+# D
+# E
+# F
+
+# for i in 56789: #numbers ka iterantion possible nahi hai
+#     print(i)
+
+# gives below error:
+#     for i in 56789:
+#              ^^^^^
+# TypeError: 'int' object is not iterable
+
+# for i in [10,20,30,40]: #list, 10 20 30 40 in 4 lines
+#     print(i) 
+
+# for i in (10,20,30,40): #tuple, 10 20 30 40 in 4 lines
+#     print(i)
+
+# for i in {10,20,30,40}: #set , 10 20 30 40 in 4 lines
+#     print(i)
+
+# for i in {1:10,2:20,3:30,4:40}: #dictionary , keys will be printed  1 2 3 4 in 4 lines
+#     print(i)
+
+# # end= " ", lets print ouput in single line
+# # jo bhi "" ke beech m hai wo har iteratitive o/p k bad print hoga. space hai to space else any character or anything
+# for i in [10,20,30,40]: #list, 10 20 30 40 in single line
+#     print(i,end=" ") 
+
+# for i in (10,20,30,40): #tuple, 10 20 30 40 in single line
+#     print(i,end=" ")
+
+# for i in {10,20,30,40}: #set , 10 20 30 40 in single line
+#     print(i,end=" ")
+
+# for i in {1:10,2:20,3:30,4:40}: #dictionary , keys will be printed  1 2 3 4 in single line
+#     print(i,end=" ")
+
+# for i in range(0,11): # i=0,1,2,3,4,5,6,7,8,9,10
+#     print(i)
+
+# for i in range(0,11,2):  # o/p =0,2,4,6,8,10
+#     print(i)
+
+# by default iterative step in for loop is 1
+# in the second program we have set it for 2
+
+# for i in range(-6,-2): # -6,-5,-4,-3
+#     print(i)
+
+# for i in range(-6,-2,2): # -6,-4 
+#     print(i)
+
+# for i in [1,2,3,"abc",4]:
+#     print(i)
+
+# for i in [1,2,3,[1,"abc,3"],4]:
+#     print(i)
+
+# # we want o/p from 0 to 3rd index. 4th will be excluded below
+# for i in [1,2,3,[1,"abc","3"],4][0:4]:
+#     print(i)
+
+
+# *** ord function - TO GET THE ASCII VALUE OF ANY CHAR
+# print(ord("A"))
+# print(ord("Z"))
+# print(ord("a"))
+
+
+#WE WANT TO PRINT A B C D SO WE SHOULD KNOW THE ASCII VALUE , ASCII OF A=65 ASCII OF Z=97
+# for i in range(65,91):
+#     print(chr(i))
+
+# I WANT TO END WITH SAME LINE BUT WITH A SPACE SO end=" "
+# for i in range(65,91):
+#     print(chr(i),end=" ")
+
+# *
+# **
+# ***
+# ****
+# *****
+# for i in range(1,6):
+#     print("*" * i)
+
+# i=1, "*" * 1 = *
+# i=2, "*" * 2 = * * * 
+# .
+# .
+# i=5, "*" * 3 = * * * * * 
+
+
+# Left angled triangle 
+# *
+# * *
+# * * *
+# * * * *
+# * * * * *
+# for i in range(1,6):
+#     print("* " * i)     # 1 space after star
+ 
+
+# Right Angled triangle
+
+rows =5
+for i in range(1,rows+1):
+    print(" " * (rows-i) + "*" * i)
+
+# A
+# A A
+# A A A
+# A A A A
+# A A A A A
+
+# for i in range(1,6):
+#     print("A " * i)     # 1 space after star
+
+
+# # Print numbers from 1 to 20 using a for loop.
+# for i in range(1,21):
+#     print(i)
+
+# # Print the first 10 odd numbers.
+# for i in range(1,10):
+#     if(i%2!=0):
+#         print(i)
+
+# # Print the multiplication table of any number entered by the user.
+# num=int(input("Enter the num of which table needs to be printed"))
+# for i in range(1,11):
+#     print(num,"*",i,"=",num*i)
+
+# # Calculate the sum of numbers from 1 to n (user input).
+# n=int(input("Enter the value of n until when the sum is req"))
+# sum=0
+# for i in range(1,n+1):
+#     sum=sum+i
+# print("The sum is:",sum)
+
+# # Print the characters of a string "PYTHON" one by one.
+# for i in "PYTHON":
+#     print(i)
+
+# Print the factorial of a given number using a for loop.
+# fact=1
+# num=int(input("Enter the number for fact"))
+# for i in range(1,num+1): # num+1 reason, fact 3 = 3*2*1 so 4 bar loop chalna padega
+#     fact=fact*i
+# print(fact)
+
+# Print all prime numbers between 1 and 50.
+# for i in range(2,51):
+#     prime = True
+#     for j in range(2,i):
+#         if (j%i==0):
+#             prime = False
+#     if prime:
+#        print (j)
+
+# Count how many vowels are present in a string.
+count=0
+string=input("Enter your string ")
+for j in string:
+    if j in ["a","e","i","o","u","A","E","I","O","U"]:
+        count+=1
+print("The count is", count)
+
+
+# Print the Fibonacci sequence up to n terms.
+# 0 0 1 1 2 3 4, t3=t1+t2
+
+t1=1
+t2=1
+n=int(input("Enter the value of n"))
+for i in range(1,n+1):
+    t3=t1+t2
+    print(t3)
+    t2=t1
+    t3=t2
+
+# n = 10
+# a, b = 0, 1
+
+# for _ in range(n):
+#     print(a, end=" ")
+#     a, b = b, a + b
+    
+
+# Reverse a given string using a for loop.
+
+countries={"India":["Delhi","Mumbai","Pune"],
+           "UK":["London","Manschester","Belfast"],
+           "Turkey":["Istanbul","Cappadocia","Pamakkule"]}
+
+# for country, cities in countries.items(): # k, ,v = country , cities
+#     print(f"{country}")
+#     for city in cities:
+#         print(f" - {city}")

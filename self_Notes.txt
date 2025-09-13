@@ -1,0 +1,100 @@
+identifier mein 2 wordske beech mein -, +, = nahi use kar sakte such as removed-element= [] syntax eror dega 
+
+string and int can't be joined 
+TypeError: sequence item 4: expected str instance, int found
+
+DIR- gives the methods AVAIALBLE FOR ANY DATATYPE LIKE STIRNG
+
+WHEN YOU MAKE ANY CHANGES IN THE LIST, A NEW STRING IS MADE AND  NEW MEMORY LOCATION IS ASSIGNED 
+FOR THAT MATTER ALL THE IMMUTABLE DATATYPE HAS THE SAME BEHAVIOUR
+
+WHEN YOU MAKE ANY CHANGES IN THE LIST, MEMORY LOCATION WILL BE SAME
+pehle operation perform karo fir print karo while string m directly print krdete the
+
+***** KISS = KEEP IT SIMPLE STUPID PRINCIPLE
+LIKE INDEX PRESENT NHI H TO INDEX ERROR DEGA IMILARLY TYPE AND VALUE FOR RELEVANT ERRORS
+
+**** DRY = DO NOT REPEAT YOURSELF
+l1=[1,2,3,4,5]
+l2=[1,2,3,4,5]
+l3=[1,2,3,4,5]
+main aisa nai karungi. Instead i will use copy function .redundancy not appreciated
+copy() - memoery location of all the lists will be diff.
+
+***** PEP8 = MIN 4 INDENTATION SHOULD BE PRESENT AFTER ANY CONTROL FLOW STATEMNT/LOOP etc.
+
+***** CRUD = CREATE READ UPDATE DELETE
+
+sort() - sorting #only of numbers
+BUBBLE SORT ALGORTITHM USE KARTA HAI sort() 1st with 2nd to first bada hai to wo dusre pe chala jayga 
+and so on to jab string aygea to comparison hi nahi hopayega or typeerror
+
+any operation on string
+print(l2.sort()) #None dega pehle operation perform karo fir print karo while string m directly print krdete the
+
+removed_element = l1.pop(-2)
+print(removed_element)
+remove last element by default if index is not provided
+remove the element which is present on provided index position
+if provided index does not exist, IndexError pop index out of range
+values aren't allowed in the pop function
+
+GENERATOR - TUPLE IS A GENARTOR NOT COMPREHENSION 
+
+# TWO WAYS TO GET VALUE FROM KEY
+# print(d1["Name"])
+# print(d1.get("Name"))
+# TO AGAR KET PRESENT NAHI HAI TO FIRST WALE M KEY ERROR AYEGA OR GET METHOD MEIN NONE AYEGA
+
+# WHY FUNCTION IS CALLED FIRST CLASS OBJECT  ?
+# 1. function can be taken as argument
+# 2. function can retrun function
+# 3. function can be assigned to variable
+
+
+def cube_list(num):
+    if type(num)!=int:
+        return "Invalid number passed ! please pass a valid number!"
+    else:
+        mylist=list()
+        for i in range(1,num+1):
+            mylist.append(i)
+        return mylist
+    
+res=cube_list(10.5)
+print(res)
+
+### CAN WE HAVE MULTIPLE REUTURN STATEMENTS IN A FUNCTION -YES 
+### NOT 1 AFTER ANOTHER BUT CONDITIONAL BASED AS SEE ABOVE. EK K NEECHE EK NAHI HO SAKTA
+
+# isinstance function
+if not isinstance(num,int):
+
+# enumerate function
+
+### ANY COMMA SEPERATED VALUE IS TUPLE
+
+### print(globals()) - TO CHEKC JITNE BHI MEMORY LOCATIONS OCCUPIUED HAI
+
+## CLOSURE
+## kisi bhi function ke andar agar aap kisi function ka addressor memory location return kar rahe ho
+## that's called clousure
+
+## VARIABLES
+ # lOCAL
+ # GLOBAL
+ # NONLOCAL
+
+ ## any comma separated valu assigned to any any variable is a tuple. paranthesis are optional
+
+ ## in case of set of integers the order of output will remain same in every run because the hash value of integers don't chnage
+
+ ## tuple comprehension nhi hota h instead it is a generator/iterator
+
+ ## everything has a method like we perform addition so use + , background mein method hai __add__
+ jisko humko explicitly call nahi karna pdata hai
+
+ class ki properties ko class ke andra access akrne k liye we use self keywrod
+
+ class ki proery ko class k bajar access karne k liye we use refercne variable - class ka 
+ object is called referece varibale

@@ -1,0 +1,102 @@
+can we return multiple values from a function ?
+why function is called first class object ?
+can we have multiple return statments in a function ?
+variable length argument- *args mein tuple ke form m ate h arguments - it can takje fro 0  upto infinite values while passing 
+*args vs **kwargs ? - args ka datatype is tuple and kwargs ka datatype is dictionary
+what us __str__ and __repr__ methods
+#### infinite for loop
+mylist = [1]
+for i in mylist:
+    print("Appending..",i)
+    mylist.append(i)
+
+# for _ in iter(int, 1):  # iter(int,1) never returns 1, so infinite
+#     print("Infinite loop")
+
+# what is diamond problem ?
+
+
+
+
+
+
+👇
+
+🔹 Core Python & Data Structures
+
+Reverse a string in multiple ways (slicing, loop, recursion).
+
+Find the second largest number in a list.
+
+Flatten a nested list (without using built-in libraries).
+
+Check if two strings are anagrams.
+
+Remove duplicates from a list while preserving order.
+
+Count character frequency in a string (return dict).
+
+Find all pairs in a list that sum to a given target.
+
+Merge two sorted lists into one sorted list.
+
+Rotate a list k times (right or left).
+
+Implement your own stack & queue using lists.
+
+🔹 Intermediate (3-year level)
+
+Implement a function to check if a string is a palindrome ignoring spaces & punctuation.
+
+Given a list of intervals, merge the overlapping intervals.
+
+Implement binary search (iterative & recursive).
+
+Given a dictionary, sort it by values.
+
+Write a function to compute Fibonacci numbers using memoization.
+
+Detect a cycle in a linked list.
+
+Implement a Least Recently Used (LRU) cache.
+
+Implement matrix transpose using list comprehension.
+
+Find the longest substring without repeating characters.
+
+Generate all permutations of a string.
+
+🔹 Advanced / Practical
+
+Parse a log file and extract all unique IP addresses.
+
+Read a CSV file and convert it into a list of dictionaries.
+
+Implement a simple decorator that logs function execution time.
+
+Write a context manager (with statement) for opening/closing a file.
+
+Implement a producer-consumer problem using Python threads.
+
+Use asyncio to run multiple coroutines concurrently.
+
+Implement a word frequency counter from a text file (ignoring case/punctuation).
+
+Write a function to serialize and deserialize a binary tree.
+
+Implement a function to validate balanced parentheses in an expression.
+
+Design a function to find the k most frequent elements in a list.
+
+🔹 Bonus (Tricky / Common in Interviews)
+
+Implement your own map, filter, and reduce.
+
+Explain the difference between deepcopy and shallowcopy with a coding example.
+
+Explain and demonstrate Python’s GIL (Global Interpreter Lock).
+
+What happens if you use is vs == incorrectly? Show with code.
+
+Write a function to implement binary search tree insert & search.
+
