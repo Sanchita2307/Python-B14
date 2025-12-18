@@ -1,0 +1,265 @@
+pypy.org - website for all python packages 
+
+1. Crate Folder - django files
+2. ctrl + j - new terminal opened
+3. pip insatll virtualenv -new virtual env created
+4. virtualenv Sanchita_virtual_env - creats new virtual env in the parent folder (Python_datascience)
+- Sanchita_virtial_env
+  - Scripts `
+    - pip.exe  # for our concern 
+    - python.exe
+  - Lib
+
+5. click on folder - files - open folder - Django Files # opens only Django folder 
+
+6. Activate the env --> inform the vs code of the env to be used
+ctrl + shit + p --> select interpreter - enter interpreter - find - Sanchita_virtual_env - Scripts - python
+
+7. Delete the terminal --> ctrl + j 
+
+8. pip install django --> to install django
+
+9. pip freeze -->  displays installed django packages
+
+10. django-admin startproject sanchita_first_project --> creates new proj
+
+11. python manage.py runserver --> click on django app's url --> redirected to django app 
+  - 127.0.0.1 --> django domain/ip address, 8000 --> port (changeable) --> python manage.py runserver 5005
+  - manage.py --> creates sql script and run on db
+
+12. python manage.py startapp app1 --> to create new app 
+  - settings.py --> BASE_DIR, SECURITY_KEY, DEBUG = True, INSTALLED_APPS (defalut apps, register app1 here)
+  - models.py --> class TestModel: --> write models (consists fields, name, age, mobile etc.)--> DDL ops (create, alter)
+class TestModel:
+    class Meta: --> to write alter scripts (db_table = "test_model")
+
+13. python manage.py makemigrations --> catches changes made in models.py 
+
+14. python manage.py migrate --> creates sqlscript of the code
+
+15. Django migrations in sqllitedb --> keeps track of all the changes 
+
+16. python manage.py showmigrations - to see all the migrations
+
+17. donwgrade the databse --> go back to any file's migrations --> rollbakc db ops not file's apps
+   - python manage.py migrate app1 0001 --> go back to 0001
+   - python manage.py migrate app1 0002 -->  go back to 0002
+   - python manage.py migrate --> will apply all available(0001,0002,0003) changes again
+
+#### proj hierarchy ####
+-sanchita_first_project
+  - app1
+     - migrations
+       - __init__.py
+     - __init__.py
+     - admin.py
+     - apps.py
+     - models.py
+     - tests.py
+  - sanchita_first_folder
+     - __pycache__
+        - __init__.cpython-312.pyc
+        - settings.cpython-312.pyc
+        - urls.cpython-312.pyc
+        - wsgi.cpython-312.pyc
+     - __init__.py
+     - asgi.py
+     - settings.py
+     - urls.py
+     - wsgi.py
+  - db.sqlite3
+  - manage.py 
+
+# admin.py - another way to push data to db 
+  - from app1.models import TestModel
+  # register your app modle here
+  - admin.site.register([TestModel])
+  
+# sqllitedb3 -  auth.user table - create super user
+  - python manage.py createsuperuser --> user created with encryptd passoword ( you will be asked to enter details, name, password, email)
+  - is_active, is_superuser, is_staff- 3 flags set to 1
+  - python manage.py runserver --> click on url --> redirected to django application 
+  - add /admin after - http://127.0.0.1:8000/ on the webpage --> rdirected to admin login page
+  - APP1 - Test models displayed --> +Add/ Change available along with Authentication and Autherization
+  - Users - admin - with staff status tick marked/true
+  - change username and surname - changed in authtable 
+
+# sqllitedb3 tables (records get updated when we add users/superusersetc.)
+  - auth_user - authenticated users --> admin/superuser etc.
+  - auth_user_user_permission --> id, user_id (turn wise 1,2, 3 etc. ), permission_id
+    # - this tablesis association table associates 2 tables keeping thier Foreign keys
+  - auth_permission (association tbl) --> id, content_type_id, codename, name ( details of the permissions)
+  - auth_user_group --> another association table
+  - django_admin_log --> keeps tack of operations performed by admin
+
+# is_staff indicator True for all the added users, else they won't be able to login to admin
+
+# write str method in models.py --> to display names of added users instead of TestModel Object(1), (2) etc. 
+  - def __str__(self):
+       return self.name
+  - python manage.py runserver --> to restart the program - make changes effective if not started auto
+
+# to explictly delete a record when its not deleting from Django admin app
+  - from django.contrib.auth.models import User --> admin file
+  - python manage shell
+  - User.objects.filter(username='Sanchita') - this returned a queryset, i.e she still existed.
+  - User.objects.filter(username='Sanchita').delete()
+
+# I removed Staff status- can't login 
+
+# a group needs to be given - Auth group | add and chnage user both permissions 
+# then only their members will be able to add a user
+
+# i gave 3 permissions to a group but one of its members has additional permission
+# so the perosn will be able to use own and group's permissions
+
+# adding group in Django admin
+  - groups --> add --> name of the group --> add permissions
+# adding members to the group
+  - select user --> Groups --> selct the group and right arrow --> save
+
+############################### mysql ##################################3
+# below error while creating superuser:
+    _mysql.connection.query(self, query)
+django.db.utils.IntegrityError: (1048, "Column 'last_login' cannot be null")
+
+# it was asked in mysql -
+models.py--> max_length is must
+email = models.CharField(max_length=255,default="sanchita@gmail.com")
+
+################################################################################
+
+# mysql django 
+
+######################## create a fresh app2 #################################3
+
+1. pip install mysqlclient --> if gives error --> pip install pymysql
+
+# comment the app1 in settings else syntaxes will be cnflicted 
+# register app2 
+
+# settings.py
+
+DATABASES = {
+    "default": {
+        "ENGINE": "django.db.backends.mysql",
+        "NAME": "sanchita_b14",
+        "USER": "root",
+        "PASSWORD": "root",
+        "HOST": "localhost",
+        "PORT": 3306,
+        "OPTIONS": {"init_command": "SET sql_mode='STRICT_TRANS_TABLES'",
+                    },
+       
+    }
+}
+
+# models.py --> employee_model --> makemigrations and migrate --> runserver --> table created in mysql db 
+
+# insert records using django
+  - python manage.py shell
+  - emp = employee_model.objects.create(
+    first_name='Divita',
+    last_name='Jain',
+    email='Divita@gmail.com',
+    phone='9823343210',
+    emp_id='731300',
+    dept='Business',
+    designation='Sr. Business Analyst',
+    date_of_joining='2024-05-10',
+    salary=200000.00
+)
+
+#### admin method ####
+from app2.models import Employee_model
+from app2.models import Department_model
+
+# Register your models here.
+admin.site.register([Employee_model, Department_model])
+
+# if admin is removed from urls.py - it son't work. if renamed to admin123 - the page will open with url+admin123
+
+HTML ####################################################################################################
+# views.py --> create view --> function based view
+ - from django.http import render, HttpResponse
+ - def test_view(request)
+
+# urls.py 
+ - from app2.views import test_view
+  
+   urlpatterns = [
+      path("admin/", admin.site.urls),
+      path("test/", test_view),
+  ]
+
+# you get page not found, error 404. try as see below
+ - http://127.0.0.1:8000/test
+ - http://127.0.0.1:8000/admin
+
+ - on test page --> right click --> inspect --> elements --> html code of your output 
+ - network --> click on the url again --> test is visiuble in Network Name section, Heders, HttpResponse
+ it will work as client, server is Django --> check on logs on django  
+ - [26/Oct/2025 20:45:31] "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2483
+ retruns back http repsinse as see above of the view
+
+ -changed header in view.py -->  return HttpResponse("<h1>Hello, Welcome to B14<h1>") --> output in bold
+
+# type if views - function based, class based
+
+Django - HTML #### 26-10-2025 ######
+
+# create template folder --> html file has to be inside templates folder in django
+<!DOCTYPE html>
+<html>
+<head>
+<title>Page title</title>
+</head>
+<body>
+
+<h1> This is a heading <h1>
+<p> This is a paragraph <p>
+
+</body>
+</html>
+
+- views.py file 
+def test_html(request):
+    return render(request, "test.html")
+
+- urls.py
+ add url
+
+##### CSS ### 
+external ccs 
+rmdir /s /q static --> to remove static folder
+
+- app2 --> static --> app2 --> styles.css (write your external css code here)
+- test.html --> <head> <link rel="stylesheet" href="{% static 'app2/styles.css' %}"> <head>
+ - {% load static %}  <!-- To laod external css from static folder --> like import
+
+- copy paste link of bootsrap 5 css --> https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css
+- copy the code of opened file --> create a new file --> boostrap.main.css in the styles.css line
+--> give the link ref of same in the html file --> now the styling like this file
+
+
+- models.py --> create models for db tables 
+   - by default table created as app1.TestModel --> rename as below
+   - class Meta: 
+       db_table = "TestModel
+      
+- admin.py --> register your models with django admin site
+   - from app1.models import TestModel
+   - admin.site.register([TestModel])
+
+- urls.py --> register urls that routs your thorugh views
+   - from app1.views import test_view
+   urlpatterns = [path("admin/",admin.site.urls), # this is by default
+   path("test_view/", test_view), # custom
+   path("test-html/", test_html), # custom
+   ]
+
+- settings.py --> consists of all the settings, security key , hosts etc.,register your customs app here
+
+- view.py --> create your views here where you write your logics ,
+   - when a url is hit, your view decides what to do ,return etc. 
+   

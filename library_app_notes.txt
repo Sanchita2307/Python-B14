@@ -1,0 +1,68 @@
+- create views - home, update, show_books, delete
+
+- library --> library_app --> create folder templates --> home.html
+
+- method of form is always "post" --> <form method = "post"> </form> 
+
+- registering url -->
+ - keep all urls segeragated as there could be multiple apps in our porject so create separate urls.py for all and add all those urls and the main (projects) urls.py
+
+- library_app urls.py
+ - from django.urls import path
+ - from .import views # import your views from same app 
+
+ - urlpatterns = [
+    path("", views.home, name="home"),
+    ]
+
+- library urls.py 
+ - from django.contrib import admin
+ - from django.urls import path, include
+
+ - urlpatterns = [
+    path("admin/", admin.site.urls),
+    path("library_app/",include("library.urls"))
+    ]
+
+- python code can be written in html file inside the templates folder in django 
+ - {% for i in "abcde"  %}  
+          {{i}} <br> --> i is dynamic so in double curley braces
+        {%endfor%}
+ - in home.html
+   <body>
+        <!-- {% for i in "abcde"  %}  
+          {{i}} <br>
+        {%endfor%} -->
+
+        <!-- {% for i in sanchita %} if writteh in quotes would have given letters but sanchita is key from views, will collect values from there
+        {{i}}
+        {%endfor%} -->
+
+        {% for i in book %}
+          {{i}} <br>
+        {%endfor%}
+    </body>
+  - in views.py
+     def home(request):
+        # return HttpResponse("Home")
+        # return render(request, "home.html") # this renders the html page--> home.html page
+        books = Book.objects.all()
+        # return render(request, "home.html", {"sanchita": [1,2,3,4,5,6]})
+        return render(request,"home.html",{"book":books})
+        # return render(request, "home.html", {"bk":books}) # if we sent the wrong value to htmlpage, the needful won't diaply"
+        
+- POST method --> when you give data
+
+##### bootstrap implementation ############
+- create base.html  --> this has a css from bootstrap
+- extend the base.html in home.html, show_books.html and soft_deleted_books.html (later)
+  - {% extends 'base.html' %}
+  - {% block content %}
+     # required code here #
+  - {% endblock %}
+- base.html will have empty strat and end blocks so whatever code will be witten in the the files where
+it has been implented, that code will be coisderd as wriiten in the empty blcok (true for all the files)
+
+- remove head, body etc. 
+- <table class = "table"> 
+-  <table class = "table table-striped"> --> another formatting

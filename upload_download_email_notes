@@ -1,0 +1,19 @@
+https://127.0.0.1:800/file/upload/ # file from main urls.py
+# upload = method post in postman # postman is client here
+
+- to upload file from postman 
+ - Body --> from-data--> give key as "file" --> select File (will be value) from drop down at right  --> select file
+
+- 400 ( 4 serires error response for client side error)
+
+- 500 ( 5 series error response for server side error)
+
+- to get the file on postman (exact file name is required)
+  http://127.0.0.1:8000/file/download/command_line_argument.py
+  - if exact filename not given even if .py missed 
+   {
+       "error": "An error occurred (NoSuchKey) when calling the GetObject operation: The specified key does not exist."
+   }
+
+- http://127.0.0.1:8000/file/download/employees.csv --> u will be able to dowlonad this file if you put this link on browser as its a get request 
+

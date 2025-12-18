@@ -1,0 +1,259 @@
+django has many thigs readily available and many we create custom 
+
+django-admin startproject project_name
+python manager.py startapp app_name (app is new project)
+
+pypy.org is the library we install all the python packages
+
+We have 2 projects one uses lets say version 2.5 and the other one uses 2.8
+But we can't keep both the versions in the system so we will create 2 virtual env and used as required 
+
+ctrl + j
+
+pip install virtualenv 
+
+command to create virtual env:
+virtualenv Sanchita_virtual_env - go chekc on desktop - C:\Users\l\OneDrive\Desktop\Python_datascience>, its created
+
+activate the virtual env to install Django
+click on folder - files - open the Django Files folder, you will be routed to new tab of vs code where only Django files will be visible
+
+we will have to tell our vs code to use the virtual env that we created
+ctrl+shift+p - Python:select interpreter - enter interpreter path - Find - select Sanchita_virtial_env - scrpits - python.exe/python - enter
+
+delete the existing console by dustbin symbol 
+ctrl + j
+
+you'll see belowon your console:
+C:\Users\l\OneDrive\Desktop\Python_datascience\Django Files>C:/Users/l/OneDrive/Desktop/Python_datascience/Sanchita_virtual_env/Scripts/activate.bat
+
+(Sanchita_virtual_env) C:\Users\l\OneDrive\Desktop\Python_datascience\Django Files>
+
+install django on console:
+pip install django
+Downloading django-5.2.7-py3-none-any.whl (8.3 MB) on console
+
+to check version of Django installed:
+pip freeze
+on console
+asgiref==3.10.0
+Django==5.2.7
+sqlparse==0.5.3
+tzdata==2025.2
+
+To create project: creates folder structure
+django-admin startproject <project name>
+django-admin startproject sanchita_first_project # project name
+
+As soon as you hit this on console - sanchita_first_project folder created  - by default folder str
+- sanchita_first_project # project name
+   - sanchita_first_project # project name
+      - __init__.py # empty file
+      - asgi.py  # asynchronous file
+      - settings.py # sttings related (database,security,authentication,language,middleware, templt)
+      - urls.py # urls are defined here
+      - wsgi.py # web server gateway interface
+    - manage.py # manages all above
+    
+dir
+cd sanchita_first_project
+
+python manage.py runserver
+
+click on this url - http://127.0.0.1:8000/ will tkae you to django application downloaded successfully
+127.0.0.1 - localhost of django (domain)
+8000 - port of django (port)
+
+to change the port of the application:
+python manage.py runserver 5005 - now this will open and old one will say site can't be reached 
+
+now the application site becomes the client and the vs code is the kitchen, so as we hit refresh, the order comes to cs code console
+
+i'm sending some request from website, whihc is coming to server and on the basis of the response from server the website is working
+
+created this new project under our firts project:
+python manage.py startapp app1
+
+new folder stricture:
+-sanchita_first_project
+  - app1
+     - migrations
+       - __init__.py
+     - __init__.py
+     - admin.py
+     - apps.py
+     - models.py
+     - tests.py
+  - sanchita_first_folder
+     - __pycache__
+        - __init__.cpython-312.pyc
+        - settings.cpython-312.pyc
+        - urls.cpython-312.pyc
+        - wsgi.cpython-312.pyc
+     - __init__.py
+     - asgi.py
+     - settings.py
+     - urls.py
+     - wsgi.py
+  - db.sqlite3
+  - manage.py
+
+migrations - __init__.py, one more __init__.py in app1 folder(that you have created) as well 
+admin.py - admin related things
+apps.py - your application
+models.py - we will create model or table
+tests.py - test cases
+views.py - actual business logic , all your code resides her
+
+
+# installaltion of DBSQLite3 
+donwload the execuatble from google - finish installtion
+
+My Progarms - Browser  - DB SQLite3 - open - Open Database - Python DataScience - Django Files - db.sqlite3
+
+# In settings.py
+BASE_DIR 
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+print(BASE_DIR) - gives the path of parent of parent
+C:\Users\l\OneDrive\Desktop\Python_datascience\Django Files\sanchita_first_project\sanchita_first_project
+
+BASE_DIR = Path(__file__).resolve().parent
+print(BASE_DIR) - gives the path of parent
+C:\Users\l\OneDrive\Desktop\Python_datascience\Django Files\sanchita_first_project (sesstings parent is sanchita_frist_project)
+
+# DEBUG = True # always unitl and unless its a production
+
+# By default available apps, we will need to explictly add what we build
+INSTALLED_APPS = [
+    "django.contrib.admin",
+    "django.contrib.auth",
+    "django.contrib.contenttypes",
+    "django.contrib.sessions",
+    "django.contrib.messages",
+    "django.contrib.staticfiles", # all above are readily avaialle apps every app might hv single/multiple/no model
+    "app1", # custom app that we made, comma after adding it is a mandate, no path is required as its in our project only 
+]
+
+# models.py file
+# create model - name and age 2 fields
+class TestModel(model.Model):
+    name = models.CharField(max_length=100) 
+    age = models.IntegerField(default=25)
+
+# now we will have to convert this model/class into a table in sql
+python manage.py makemigrations (my changes made in models will be catched by it and wriet it somewhere) - commands of command line argument 
+python manage.py migrate - will convert that script into sql script 
+
+# in console
+#(Sanchita_virtual_env) C:\Users\l\OneDrive\Desktop\Python_datascience\Django Files\sanchita_first_project>
+python manage.py makemigrations - this will create a file (0001_initial.py) under migrations folder
+
+0001_initial.py - this has your Migration code (fileds will be taken from your Model that you created in models.py) - that needs to be pushed into db after conversion. id autho genrated
+
+# on console
+python manage.py migrate - this willpush your code into DB after converting into SQL
+
+# as soon as you run above cmd on console , below events related to 0001..  for our concern
+Applying app1.0001_initial... OK
+
+# go back to db and check for tables
+# app1_testmodel - this is our table (project_name)_modelname(in lower case)
+
+# right clikc on table - browse table - insert record from icons - add values - write changes - go back to Database structure - right click on table - browse table - you will see the inserted recs there
+
+# we manually made those changes in DB 
+
+# we had few apps readily avaialble in ,settings.py jinke tables hai kahi na kahi
+# we created our prject app1 ,jiska Model banaya or uska table banaya app1_testmodel
+
+class Meta: # to alter 
+changing file name - models file 
+run python manage.py makemigrations
+python manage.py migrate - table name changed in db
+As many times you hit makemigrations command, a new .py will be genrated whihc is actually an sql script taht will be insreted to db by migrate command
+
+# add mobile column to model
+
+#  now i want  to see which query the migrate file hits inserting data to db
+python manage.py sqlmigrate app1 0001
+
+python manage.py sqlmigrate <project name> <filename> # filename genrated when we hit makemigrations
+# o/p in console
+# file 001
+BEGIN;
+--
+-- Create model TestModel
+--
+CREATE TABLE "app1_testmodel" ("id" integer NOT NULL PRIMARY KEY AUTOINCREMENT, "name" varchar(100) NOT NULL, "age" integer NOT NULL);     
+COMMIT;
+
+#file 0002
+BEGIN;
+--
+-- Rename table for testmodel to test_model
+--
+ALTER TABLE "app1_testmodel" RENAME TO "test_model";
+COMMIT;
+
+# file 0003
+BEGIN;
+--
+-- Add field mobile to testmodel
+--
+ALTER TABLE "test_model" ADD COLUMN "mobile" bigint NULL;
+COMMIT;
+
+# db has django_migrations - whihc keeps record of all the run queries of all the pushed files like 0001 0002 0003
+browse table - table drop down - select django_migrations
+
+# lets say if we deleted db from python vs code, and we want to run all the queries so we have this command
+python manage.py migrate - this will push all the available files 0001 0002 0003 into db
+
+all these files have field depenecny 
+0002 has below dependencies = [
+        ("app1", "0001_initial"),
+    ]
+0001 has no dpenedcy that was the first one
+dependencies = []
+
+0003
+ dependencies = [
+        ("app1", "0002_alter_testmodel_table"),
+    ]
+
+python manage.py showmigrations - to see all the migrations
+
+lets say we want to rollback
+python migrate manage.py app1 0002 - mujhe 0002 tak waps jana hai to
+# o/p
+Operations to perform:
+  Target specific migration: 0002_alter_testmodel_table, from app1
+Running migrations:
+  Rendering model states... DONE
+  Unapplying app1.0003_testmodel_mobile... OK
+
+  it unapplied 0003- mobile column/field from the table will be removed
+
+  python manage.py migrate app1 0001 - mujhe 0001 tak jana hai
+  ##
+  Operations to perform:
+  Target specific migration: 0001_initial, from app1
+Running migrations:
+  Rendering model states... DONE
+  Unapplying app1.0002_alter_testmodel_table... OK
+
+
+python manage.py migrate - last migration tak chal jygea
+
+
+python manage.py migrate
+C:\Users\l\OneDrive\Desktop\Python_datascience\Django Files\sanchita_first_project
+Operations to perform:
+  Apply all migrations: admin, app1, auth, contenttypes, sessions
+Running migrations:
+  Applying app1.0002_alter_testmodel_table... OK
+  Applying app1.0003_testmodel_mobile... OK
+
+
+

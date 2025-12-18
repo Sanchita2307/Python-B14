@@ -1,0 +1,50 @@
+- On console 
+python manage.py dbshell --> connects you to db
+python manage.py shell --> to perform orm operations
+
+- Book.objects.all() --> select * from book; --> returns empty query set if no data --> <QuerySet []>
+
+- Book.objects.create(name = "b1", qty = 20, price = 250, author = "test_author) 
+     --> insert into book(name,qty,price,author) values("b1",20,250,"test_author")
+- now Book.objects.all() retruns --> <QuerySet [<Book: b1>]>
+- this method creates object as well as pushes data into db no need for save()
+
+- another method to insert data into db
+b3 = Book(name = "b3", qty = 24, price = 500, author = "test_author") --> only creates object
+b3.save() --> to commint changes in db 
+
+- copied all orm_operations in a new file orm_operations to store the operations perfomred in console
+ - exec(open(r'C:\Users\l\OneDrive\Desktop\Python_datascience\Django Files\library\library_app\orm_operations.py').read()) - to execute .py file in manage.py shell
+ - .py orm file has to be run in python manage.py shell --> can't be run directly
+
+- Book.object.get(id =1) --> rec
+
+- Book.object.filter(author = "test_author") --> all recs with test_author
+
+- Book.object.filter(price__gte = 500) --> price>=500
+- Book.object.filter(price__gt = 500) --> price>500
+- Book.object.filter(price__lte = 500) --> price<=500
+- Book.object.filter(price__lt = 500) --> price<500
+
+Django's Custom Exceptions
+- Book.DoesNotExist --> Book is your class Model name
+- Book.MultipleObjectsReturned 
+
+- get --> to fetch unique single recs like id, email_id etc.
+- filter --> to fecth multiple recs
+
+- slicing --> print(books[0:2])
+
+- startswith --> Book.objects.filter(name__startswith="b")
+
+- used when you bulk inserted 50 recs
+  - import os
+  - os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'library.settings')
+django.setup()
+
+- from django.db.models import Q 
+  - Q is a class in Django orm operations that lets you perform complex queries using AND/OR/NOT 
+
+- distinct
+  - values_list --> gives you the list of given value - author as you passed author
+  - flat = True --> will return you a flat list instead of each author in tuple 
